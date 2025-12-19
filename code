@@ -1,0 +1,495 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AI CPU Optimize | Cyber Lab</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" />
+    <style>
+        :root {
+            /* Dark Theme Variables */
+            --background-dark-primary: #020617;
+            --background-dark-secondary: #0b1220;
+            --background-dark-gradient-start: #111827;
+            --text-light: #e5e7eb;
+            --text-muted: #9ca3af;
+            --neon-blue: #38bdf8;
+            --neon-purple: #a855f7;
+            --neon-indigo: #6366f1;
+            --neon-green: #22c55e;
+            --neon-red: #ef4444;
+            --card-bg: radial-gradient(circle at top right, #050a1b 0%, var(--background-dark-primary) 80%);
+            --input-bg: #080e22;
+            --border-color: rgba(148, 163, 184, 0.2);
+            --gradient-neon-text: linear-gradient(90deg, var(--neon-blue), var(--neon-indigo), var(--neon-purple));
+            --gradient-neon-btn: radial-gradient(circle at top left, var(--neon-blue), #1d4ed8);
+            
+            /* Glow Effects */
+            --glow-blue-sm: 0 0 8px rgba(56, 189, 248, 0.6);
+            --glow-blue-md: 0 0 15px rgba(59, 130, 246, 0.8), 0 0 30px rgba(56, 189, 248, 0.5);
+            --glow-green-sm: 0 0 15px rgba(34, 197, 94, 0.4);
+            --glow-red-sm: 0 0 15px rgba(244, 63, 94, 0.3);
+        }
+
+        /* ☀ Improved Light Theme */
+        [data-theme="light"] {
+            --background-dark-primary: #f8fafc;
+            --background-dark-secondary: #ffffff;
+            --background-dark-gradient-start: #f1f5f9;
+            --text-light: #1e293b;
+            --text-muted: #64748b;
+            --neon-blue: #0ea5e9;
+            --neon-purple: #8b5cf6;
+            --neon-indigo: #6366f1;
+            --card-bg: #ffffff;
+            --input-bg: #f1f5f9;
+            --border-color: #cbd5e1;
+            --gradient-neon-btn: linear-gradient(135deg, #0ea5e9, #3b82f6);
+        }
+
+        body {
+            margin: 0;
+            background: radial-gradient(circle at top left, var(--background-dark-gradient-start) 0%, var(--background-dark-primary) 45%, #020314 100%);
+            background-attachment: fixed;
+            color: var(--text-light);
+            font-family: "Inter", sans-serif;
+            transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+            padding-top: 80px;
+        }
+
+        /* 🚀 COOLER THEME TOGGLE (Cyber-Core) */
+        .theme-core {
+            position: fixed;
+            top: 25px;
+            right: 25px;
+            width: 55px;
+            height: 55px;
+            border-radius: 50%;
+            background: rgba(15, 23, 42, 0.8);
+            backdrop-filter: blur(12px);
+            border: 2px solid var(--neon-blue);
+            cursor: pointer;
+            z-index: 1000;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            box-shadow: 0 0 20px rgba(56, 189, 248, 0.3), inset 0 0 10px rgba(56, 189, 248, 0.2);
+            transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            overflow: hidden;
+        }
+
+        .theme-core i {
+            font-size: 1.4rem;
+            color: var(--neon-blue);
+            transition: transform 0.6s cubic-bezier(0.4, 0, 0.2, 1), opacity 0.3s;
+        }
+
+        .theme-core:hover {
+            transform: scale(1.1) rotate(15deg);
+            box-shadow: 0 0 30px rgba(56, 189, 248, 0.6), inset 0 0 15px rgba(56, 189, 248, 0.3);
+            border-color: var(--neon-purple);
+        }
+
+        .theme-core:active {
+            transform: scale(0.95);
+        }
+
+        /* Toggle Animation */
+        [data-theme="light"] .theme-core i {
+            transform: rotate(360deg);
+            color: #f59e0b; /* Golden Sun */
+        }
+
+        .site-title {
+            font-size: clamp(2rem, 5vw, 3rem);
+            font-weight: 900;
+            text-transform: uppercase;
+            text-align: center;
+            background: var(--gradient-neon-text);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            text-shadow: 0 0 15px rgba(56, 189, 248, 0.3);
+            margin-bottom: 50px;
+        }
+
+        .neon-card {
+            background: var(--card-bg);
+            border: 1px solid var(--border-color);
+            border-radius: 24px;
+            padding: 30px;
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.2), 0 0 20px rgba(56, 189, 248, 0.05);
+            transition: all 0.4s ease;
+        }
+
+        .neon-input {
+            width: 100%;
+            background: var(--input-bg);
+            color: var(--text-light);
+            padding: 12px 18px;
+            border-radius: 12px;
+            border: 1px solid var(--border-color);
+            transition: all 0.3s ease;
+            font-size: 0.95rem;
+        }
+
+        .neon-input:focus {
+            outline: none;
+            border-color: var(--neon-blue);
+            box-shadow: 0 0 12px rgba(56, 189, 248, 0.3);
+        }
+
+        .primary-btn {
+            background: var(--gradient-neon-btn);
+            color: white;
+            padding: 14px 28px;
+            border-radius: 999px;
+            font-weight: 800;
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+            border: 1px solid rgba(56, 189, 248, 0.8);
+            box-shadow: var(--glow-blue-md);
+            transition: all 0.3s cubic-bezier(0.25, 0.8, 0.25, 1);
+            cursor: pointer;
+        }
+
+        .primary-btn:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 15px 30px rgba(56, 189, 248, 0.5);
+        }
+
+        .clear-btn {
+            background: rgba(239, 68, 68, 0.1);
+            border: 1px solid rgba(239, 68, 68, 0.3);
+            color: var(--neon-red);
+            padding: 14px 28px;
+            border-radius: 999px;
+            font-weight: 700;
+            text-transform: uppercase;
+            transition: all 0.3s;
+        }
+
+        .clear-btn:hover {
+            background: rgba(239, 68, 68, 0.2);
+            box-shadow: 0 0 15px rgba(239, 68, 68, 0.3);
+            color: #ff8a8a;
+        }
+
+        .gantt-track {
+            height: 40px;
+            background: rgba(0, 0, 0, 0.4);
+            border: 1px solid var(--border-color);
+            border-radius: 12px;
+            position: relative;
+            overflow: hidden;
+            box-shadow: inset 0 2px 10px rgba(0,0,0,0.5);
+        }
+
+        .block-unit {
+            position: absolute;
+            height: 100%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 0.75rem;
+            font-weight: 900;
+            color: white;
+            text-shadow: 0 1px 3px rgba(0,0,0,0.6);
+            border-radius: 4px;
+        }
+
+        table th {
+            color: var(--neon-blue);
+            font-size: 0.75rem;
+            text-transform: uppercase;
+            letter-spacing: 0.1em;
+            padding-bottom: 15px;
+            border-bottom: 1px solid var(--border-color);
+        }
+
+        .metric-card {
+            background: rgba(0, 0, 0, 0.3);
+            border: 1px solid var(--border-color);
+            padding: 20px;
+            border-radius: 20px;
+            text-align: center;
+            transition: transform 0.3s ease;
+        }
+
+        .metric-card:hover { transform: translateY(-5px); }
+
+        [data-theme="light"] .metric-card { background: #f8fafc; }
+    </style>
+</head>
+<body class="pb-10">
+
+    <div class="theme-core" id="theme-toggle" title="Switch Environment">
+        <i class="fa-solid fa-moon" id="theme-icon"></i>
+    </div>
+
+    <div class="max-w-4xl mx-auto px-5">
+        <h1 class="site-title">AI CPU Optimize</h1>
+
+        <div class="neon-card">
+            <div class="flex items-center justify-between mb-8 pb-6 border-b border-slate-800/50">
+                <div>
+                    <h3 class="text-neon-blue font-bold text-sm tracking-widest uppercase">Neural Optimization Engine</h3>
+                    <p class="text-xs text-slate-500">Intelligent predictive DVFS active.</p>
+                </div>
+                <div class="p-3 rounded-xl bg-indigo-500/10 border border-indigo-500/20">
+                    <i class="fa-solid fa-microchip text-2xl text-indigo-400 animate-pulse"></i>
+                </div>
+            </div>
+
+            <div class="grid grid-cols-2 md:grid-cols-4 gap-5 mb-8">
+                <div>
+                    <label class="block text-[10px] font-bold mb-2 text-slate-500 uppercase tracking-wider">Arrival</label>
+                    <input type="number" id="at" value="0" class="neon-input">
+                </div>
+                <div>
+                    <label class="block text-[10px] font-bold mb-2 text-slate-500 uppercase tracking-wider">Burst</label>
+                    <input type="number" id="bt" value="10" class="neon-input">
+                </div>
+                <div>
+                    <label class="block text-[10px] font-bold mb-2 text-slate-500 uppercase tracking-wider">Prio</label>
+                    <input type="number" id="pr" value="3" class="neon-input">
+                </div>
+                <div>
+                    <label class="block text-[10px] font-bold mb-2 text-slate-500 uppercase tracking-wider">Sensitivity</label>
+                    <select id="ew" class="neon-input">
+                        <option value="Low">Low Power</option>
+                        <option value="Medium" selected>Standard</option>
+                        <option value="High">Performance</option>
+                    </select>
+                </div>
+            </div>
+
+            <div class="flex flex-col md:flex-row gap-4 mb-10">
+                <button onclick="addTask()" class="primary-btn flex-1">Add Task <i class="fa-solid fa-plus ml-1"></i></button>
+                <button onclick="autoGen()" class="flex-1 rounded-full border border-slate-700 font-bold text-xs uppercase text-slate-500 hover:text-white transition">Auto-Gen <i class="fa-solid fa-shuffle ml-1"></i></button>
+                <button onclick="resetSim()" class="clear-btn flex-1">Reset <i class="fa-solid fa-trash-can ml-1"></i></button>
+            </div>
+
+            <div class="overflow-x-auto mb-10">
+                <table class="w-full text-left text-xs">
+                    <thead>
+                        <tr>
+                            <th>ID</th>
+                            <th>Arrival</th>
+                            <th>Burst</th>
+                            <th>Prio</th>
+                            <th>Sens.</th>
+                            <th class="text-right">Action</th>
+                        </tr>
+                    </thead>
+                    <tbody id="task-table-body" class="divide-y divide-slate-800/30"></tbody>
+                </table>
+            </div>
+
+            <div class="pt-8 border-t border-slate-800/50">
+                <label class="block text-xs font-bold text-slate-500 uppercase mb-4 tracking-widest">Global CPU Strategy</label>
+                <select id="mode" class="neon-input mb-8 py-3.5 font-bold text-indigo-400">
+                    <option value="power-saver">Power Saver (Efficient)</option>
+                    <option value="balanced" selected>Balanced Mode (Dynamic)</option>
+                    <option value="performance">Performance (Aggressive)</option>
+                </select>
+                <button onclick="runSim()" class="w-full py-5 rounded-2xl bg-emerald-500 text-slate-900 font-black text-xl uppercase shadow-[0_10px_30px_rgba(16,185,129,0.3)] hover:scale-[1.02] active:scale-98 transition-all">
+                    Execute Optimization Engine <i class="fa-solid fa-bolt-lightning ml-2"></i>
+                </button>
+            </div>
+        </div>
+
+        <div class="neon-card mt-10">
+            <h2 class="text-xs font-bold flex items-center gap-3 text-slate-400 mb-10 uppercase tracking-[0.2em]">
+                <i class="fa-solid fa-chart-bar text-neon-blue"></i> Neural Analytics
+            </h2>
+
+            <div class="space-y-8">
+                <div>
+                    <div class="flex justify-between items-end mb-3">
+                        <span class="text-[11px] font-black text-emerald-500 uppercase tracking-tighter">AI-Optimized Schedule</span>
+                        <span id="ee-wait-val" class="text-[10px] text-slate-500">Wait: 0ms</span>
+                    </div>
+                    <div id="ee-gantt" class="gantt-track" style="border-color: rgba(16, 185, 129, 0.3);"></div>
+                </div>
+
+                <div>
+                    <div class="flex justify-between items-end mb-3">
+                        <span class="text-[11px] font-black text-rose-500 uppercase tracking-tighter">FCFS Baseline</span>
+                        <span id="fcfs-wait-val" class="text-[10px] text-slate-500">Wait: 0ms</span>
+                    </div>
+                    <div id="fcfs-gantt" class="gantt-track" style="border-color: rgba(244, 67, 54, 0.3);"></div>
+                </div>
+            </div>
+
+            <div class="grid grid-cols-2 gap-5 mt-12">
+                <div class="metric-card">
+                    <p class="text-[10px] font-bold text-emerald-500 uppercase mb-1">Neural Efficiency</p>
+                    <span id="ee-energy" class="text-3xl font-black text-white">0</span>
+                    <span class="text-[10px] text-slate-500 uppercase font-bold"> Units</span>
+                </div>
+                <div class="metric-card">
+                    <p class="text-[10px] font-bold text-rose-500 uppercase mb-1">Total Consumption</p>
+                    <span id="fcfs-energy" class="text-3xl font-black text-white">0</span>
+                    <span class="text-[10px] text-slate-500 uppercase font-bold"> Units</span>
+                </div>
+            </div>
+        </div>
+    </div>
+
+<script>
+    let tasks = [];
+    let idCounter = 1;
+    const COLORS = ['#38bdf8', '#a855f7', '#6366f1', '#10b981', '#ef4444', '#f59e0b'];
+    
+    const MODES = {
+        'power-saver': { speed: 0.6, energy: 0.4 },
+        'balanced': { speed: 1.0, energy: 1.0 },
+        'performance': { speed: 1.5, energy: 2.5 }
+    };
+
+    // --- CYBER THEME TOGGLE LOGIC ---
+    const themeBtn = document.getElementById('theme-toggle');
+    const themeIcon = document.getElementById('theme-icon');
+    
+    themeBtn.addEventListener('click', () => {
+        const isLight = document.body.getAttribute('data-theme') === 'light';
+        const newTheme = isLight ? 'dark' : 'light';
+        
+        document.body.setAttribute('data-theme', newTheme);
+        themeIcon.className = isLight ? 'fa-solid fa-moon' : 'fa-solid fa-sun';
+    });
+
+    function addTask() {
+        tasks.push({
+            id: 'T' + idCounter++,
+            at: parseInt(document.getElementById('at').value) || 0,
+            bt: parseInt(document.getElementById('bt').value) || 1,
+            pr: parseInt(document.getElementById('pr').value) || 3,
+            ew: document.getElementById('ew').value,
+            color: COLORS[idCounter % COLORS.length]
+        });
+        renderTable();
+    }
+
+    function autoGen() {
+        tasks = []; idCounter = 1;
+        for(let i=0; i<5; i++) {
+            tasks.push({
+                id: 'T' + idCounter++,
+                at: Math.floor(Math.random() * 10),
+                bt: Math.floor(Math.random() * 8) + 4,
+                pr: Math.floor(Math.random() * 5) + 1,
+                ew: ['Low', 'Medium', 'High'][Math.floor(Math.random() * 3)],
+                color: COLORS[idCounter % COLORS.length]
+            });
+        }
+        renderTable();
+    }
+
+    function resetSim() { tasks = []; idCounter = 1; renderTable(); }
+
+    function renderTable() {
+        const b = document.getElementById('task-table-body');
+        b.innerHTML = tasks.map(t => `
+            <tr>
+                <td class="py-4 font-bold text-neon-blue">#${t.id}</td>
+                <td class="py-4 text-slate-400 font-medium">${t.at}ms</td>
+                <td class="py-4 text-slate-400 font-medium">${t.bt}ms</td>
+                <td class="py-4 text-slate-400 font-medium">L${t.pr}</td>
+                <td class="py-4"><span class="text-[10px] uppercase font-black text-indigo-400 tracking-wider">${t.ew}</span></td>
+                <td class="py-4 text-right">
+                    <button onclick="tasks=tasks.filter(x=>x.id!=='${t.id}');renderTable()" class="text-slate-600 hover:text-rose-500 transition">
+                        <i class="fa-solid fa-circle-xmark"></i>
+                    </button>
+                </td>
+            </tr>
+        `).join('');
+    }
+
+    function aiHeuristic(t) {
+        if (t.pr >= 4) return { sMod: 0.5, eMod: 0.3 };
+        return { sMod: 1.0, eMod: 1.0 };
+    }
+
+    function runSim() {
+        if (!tasks.length) return;
+        const modeData = MODES[document.getElementById('mode').value];
+        const ee = simulateEE(modeData, true); 
+        const fcfs = simulateFCFS(modeData);
+        updateGantt('ee', ee);
+        updateGantt('fcfs', fcfs);
+        document.getElementById('ee-energy').innerText = Math.round(ee.energy);
+        document.getElementById('ee-wait-val').innerText = "Wait: " + ee.wait.toFixed(1) + "ms";
+        document.getElementById('fcfs-energy').innerText = Math.round(fcfs.energy);
+        document.getElementById('fcfs-wait-val').innerText = "Wait: " + fcfs.wait.toFixed(1) + "ms";
+    }
+
+    function simulateEE(config, aiOn) {
+        let time = 0, energy = 0, wait = 0, done = 0;
+        let pool = tasks.map(t => ({ ...t, rem: t.bt }));
+        let gantt = [];
+        while (done < pool.length) {
+            let ready = pool.filter(t => t.at <= time && t.rem > 0);
+            if (!ready.length) { time++; continue; }
+            ready.sort((a,b) => (a.pr - b.pr) || (a.rem - b.rem));
+            let curr = ready[0];
+            let s = config.speed, e = config.energy;
+            if (aiOn) {
+                const ai = aiHeuristic(curr);
+                s *= ai.sMod; e *= ai.eMod;
+            }
+            gantt.push({ id: curr.id, start: time, end: time + 1, color: curr.color });
+            energy += (e * 10);
+            curr.rem -= s;
+            time++;
+            if (curr.rem <= 0) {
+                done++;
+                wait += (time - curr.at - curr.bt);
+            }
+        }
+        return { gantt: merge(gantt), energy, wait: wait/pool.length, total: time };
+    }
+
+    function simulateFCFS(config) {
+        let time = 0, energy = 0, wait = 0, gantt = [];
+        let sorted = [...tasks].sort((a,b) => a.at - b.at);
+        sorted.forEach(t => {
+            if (time < t.at) time = t.at;
+            wait += (time - t.at);
+            let duration = t.bt / config.speed;
+            gantt.push({ id: t.id, start: time, end: time + duration, color: t.color });
+            energy += (t.bt * config.energy * 10);
+            time += duration;
+        });
+        return { gantt, energy, wait: wait/tasks.length, total: time };
+    }
+
+    function merge(data) {
+        if (!data.length) return [];
+        let res = [];
+        let cur = { ...data[0] };
+        for (let i = 1; i < data.length; i++) {
+            if (data[i].id === cur.id) cur.end = data[i].end;
+            else { res.push(cur); cur = { ...data[i] }; }
+        }
+        res.push(cur); return res;
+    }
+
+    function updateGantt(id, res) {
+        const cont = document.getElementById(id + '-gantt');
+        cont.innerHTML = '';
+        res.gantt.forEach(b => {
+            const div = document.createElement('div');
+            div.className = 'block-unit';
+            div.style.left = (b.start / res.total * 100) + '%';
+            div.style.width = ((b.end - b.start) / res.total * 100) + '%';
+            div.style.backgroundColor = b.color;
+            div.innerText = b.id;
+            cont.appendChild(div);
+        });
+    }
+</script>
+</body>
+</html>
