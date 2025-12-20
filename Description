@@ -1,0 +1,57 @@
+AI CPU Optimize: Project Description
+AI CPU Optimize is a high-performance web-based simulation platform designed to demonstrate the power of Heuristic-Driven Process Scheduling. Built with a "Cyber Lab" aesthetic, the project serves as a bridge between traditional Operating System (OS) concepts and modern autonomous resource management.
+
+The platform simulates a CPU's execution environment where an AI Arbiter analyzes incoming workloads in real-time and selects the most efficient scheduling strategy to balance two competing priorities: Minimum Latency (Wait Time) and Maximum Energy Efficiency.
+
+Core Philosophy
+Traditional scheduling algorithms (like FCFS) are static; they treat every workload with the same logic regardless of whether the system is under heavy stress or idling. This project introduces a Dynamic Policy Engine that treats CPU scheduling as an optimization problem, choosing algorithms based on the "DNA" of the task queue.
+
+Key System Features
+1. The AI Arbiter (Decision Engine)
+At the heart of the project is a neural-inspired logic layer that evaluates:
+
+Task Burst Variance: How much the processing times differ.
+
+Urgency Density: The concentration of high-priority tasks.
+
+Energy Sensitivity: The power requirements of individual processes.
+
+2. Comparative Simulation
+The project runs two simulations simultaneously to prove the efficacy of AI-driven decisions:
+
+Baseline (Control): A standard First-Come-First-Served (FCFS) model representing a "dumb" scheduler.
+
+AI-Optimized (Variable): An adaptive model that can switch between Shortest Job First (SJF), Priority Preemption, or Power-Saver FCFS.
+
+3. Real-Time Performance Analytics
+The system generates a live "Neural Analytics" report including:
+
+Energy Consumption: Measured in synthetic units based on CPU clock scaling.
+
+Average Waiting Time: Calculated using the mathematical formula  
+n
+1
+​
+ ∑(FT−AT−BT).
+
+Visual Gantt Tracks: Color-coded timelines that visualize exactly how the CPU is hopping between tasks.
+
+UI & UX Design
+The interface is designed using Tailwind CSS to mimic a futuristic command center. It features:
+
+Glassmorphic Cards: Translucent UI elements with neon borders.
+
+Responsive Control Panel: Users can manually add tasks, trigger "Auto-Gen" workloads, or switch between Dark and Light "Core" themes.
+
+Interactive Table: A live view of the task pool allowing for on-the-fly deletion and modification of system parameters.
+
+Educational & Practical Value
+This project is an ideal tool for computer science students and system architects to visualize:
+
+The Convoy Effect: How long tasks can block a queue in FCFS.
+
+Starvation: How low-priority tasks are handled in Priority systems.
+
+Clock Scaling: How reducing CPU speed saves energy at the cost of execution time.
+
+Would you like me to explain the specific JavaScript algorithms used to calculate the energy efficiency scores?
